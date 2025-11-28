@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Minha Conta - RepasseAgora</title>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-dark bg-forte navbar-expand-sm py-4">
+            <div class="container">
+                <a href="index.html" class="navbar-brand d-flex">
+                    <img src="img/logo.png" alt="logotipo RepasseAgora" class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" <span
+                    class="navbar-toggle-icon"></span>>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <div class="navbar-nav ms-auto">
+                        <a href="index.html" class="nav-link">Principal</a>
+                        <a href="produtos.html" class="nav-link">Produtos</a>
+                        <a href="minhaConta" class="nav-link">Minha Conta</a>
+                        <a href="" class="nav-link">Meus Produtos</a>
+                        <form action="" class="d-flex">
+                            <div class="input-group">
+                                <input type="search" class="form-control" placeholder="Buscar" size="10">
+                                <button type="submit" class="btn btn-outline bg-detalhe">
+                                    <i class="bi bi-search fs-6"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-1">
+        <div class="row p-3 bg-leve rounded-4">
+            <h1>MINHA CONTA</h1>
+            <p>Faça login ou crie uma conta</p>
+            <hr>
+            <div class="col-md-6 p-3">
+                <h2>ENTRAR</h2>
+                <hr>
+                <form method="get" id="login" onsubmit="efetuarLogin(event)" class="needs-validation" novalidate>
+                    <div class="form-floating mb-3">
+                        <input type="email" name="" id="emailLogin" class="form-control" placeholder=" " required>
+                        <label for="email" class="form-label">E-mail</label>
+                        <div class="invalid-feedback">Informe seu e-mail.</div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" name="" id="senhaLogin" class="form-control" placeholder=" "
+                            maxlength="15" minlength="8" required>
+                        <label for="senha" class="form-label">Senha</label>
+                        <div class="invalid-feedback">Informe sua senha.</div>
+                    </div>
+                    <button type="submit" class="btn btn-outline bg-detalhe">Acessar</button>
+                </form>
+            </div>
+
+            <div class="col-md-6 p-3">
+                <h2>CRIAR CONTA</h2>
+                <hr>
+                <form method="post" onsubmit="enviarCadastro(event)" id="criarConta" class="row needs-validation"
+                    novalidate>
+                    <div class="form-floating mb-3 col-6">
+                        <input type="text" name="" id="nome" class="form-control" placeholder=" " required>
+                        <label for="nome" class="form-label">Nome Completo</label>
+                        <div class="invalid-feedback">Preencha seu nome.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-6">
+                        <input type="email" name="" id="email" class="form-control" placeholder=" " required>
+                        <label for="email" class="form-label">E-mail</label>
+                        <div class="invalid-feedback">Preencha seu e-mail.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-5">
+                        <input type="text" name="" id="cidade" class="form-control" placeholder=" " required>
+                        <label for="cidade" class="form-label">Cidade</label>
+                        <div class="invalid-feedback">Preencha sua cidade.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-2">
+                        <input type="text" name="" id="uf" class="form-control" placeholder=" " required>
+                        <label for="uf" class="form-label">UF</label>
+                        <div class="invalid-feedback">Preencha sua UF.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-4">
+                        <input type="text" name="" id="cep" class="form-control" placeholder=" " pattern="[0-9]{8}"
+                            required>
+                        <label for="cep" class="form-label">CEP</label>
+                        <div class="invalid-feedback">Preencha seu CEP.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-8">
+                        <input type="text" name="" id="logradouro" class="form-control" placeholder=" " required>
+                        <label for="logradouro" class="form-label">Logradouro</label>
+                        <div class="invalid-feedback">Preencha seu logradouro.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-6">
+                        <input type="text" name="" id="bairro" class="form-control" placeholder=" " required>
+                        <label for="bairro" class="form-label">Bairro</label>
+                        <div class="invalid-feedback">Preencha seu bairro.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-3">
+                        <input type="text" name="" id="numero" class="form-control" placeholder=" " required>
+                        <label for="numero" class="form-label">Nº</label>
+                        <div class="invalid-feedback">Preencha o número de sua residência.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-6">
+                        <input type="text" name="" id="fone" class="form-control" placeholder=" " pattern="[0-9]{11}"
+                            required>
+                        <label for="fone" class="form-label">Telefone (xx) 9xxxx-xxxx</label>
+                        <div class="invalid-feedback">Preencha seu telefone.</div>
+                    </div>
+                    <div class="form-floating mb-3 col-4">
+                        <input type="password" name="" id="senha" class="form-control" placeholder=" " maxlength="15"
+                            minlength="8" required>
+                        <label for="senha" class="form-label">Senha</label>
+                        <div class="invalid-feedback">Preencha sua senha.</div>
+                    </div>
+                    <button type="submit" id="submitCadastro"
+                        class="btn btn-outline bg-detalhe col-3 mx-auto">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-fluid p-4 mt-1 text-center bg-forte">© 2025 - RepasseAgora</footer>
+
+    <script>
+        (() => {
+            'use strict'
+
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+    <script src="js/main.js"></script>
+</body>
+
+
+
+</html>
