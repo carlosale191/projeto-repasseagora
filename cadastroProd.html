@@ -4,8 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+    <!-- <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script> -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
+        defer></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <title>Produtos - RepasseAgora</title>
@@ -25,8 +30,8 @@
                     <div class="navbar-nav ms-auto">
                         <a href="index.html" class="nav-link">Principal</a>
                         <a href="produtos.html" class="nav-link">Produtos</a>
-                        <a href="minhaConta" class="nav-link">Minha Conta</a>
-                        <a href="" class="nav-link">Meus Produtos</a>
+                        <a href="minhaConta.html" class="nav-link">Minha Conta</a>
+                        <!-- <a href="" class="nav-link">Meus Produtos</a> -->
                         <form action="" class="d-flex">
                             <div class="input-group">
                                 <input type="search" class="form-control" placeholder="Buscar" size="10">
@@ -73,11 +78,11 @@
                         <label for="categoria" class="form-label">Categoria</label>
                         <select name="" id="categoria" class="form-select" required>
                             <option value="">--</option>
-                            <option value="0">Materiais de construção</option>
-                            <option value="1">Roupas e acessórios</option>
-                            <option value="2">Móveis</option>
-                            <option value="3">Eletrônicos</option>
-                            <option value="4">Livros</option>
+                            <option value="Materiais de construcao">Materiais de construção</option>
+                            <option value="Roupas e acessorios">Roupas e acessórios</option>
+                            <option value="Moveis">Móveis</option>
+                            <option value="Eletronicos">Eletrônicos</option>
+                            <option value="Livros">Livros</option>
                         </select>
                         <div class="invalid-feedback">Selecione uma categoria.</div>
                     </div>
@@ -105,18 +110,28 @@
                     <div class="mb-3 col-5">
                         <label for="quantidade" class="form-label">Quantidade</label>
                         <input name="quantidade" id="quantidade" class="form-control" placeholder="Quantidade" required>
-
                         </input>
-                        <div class="invalid-feedback">Selecione o tipo da oferta.</div>
+                        <div class="invalid-feedback">Digite a quantidade ofertada.</div>
                     </div>
                     <div class="mb-3 col-5">
                         <label for="tipo" class="form-label">Tipo de oferta aceita</label>
                         <select name="tipo" id="tipo" class="form-select" required>
                             <option value="">--</option>
-                            <option value="n">Em dinheiro</option>
-                            <option value="s">Troca</option>
+                            <option value="Em dinheiro">Em dinheiro</option>
+                            <option value="Troca">Troca</option>
                         </select>
                         <div class="invalid-feedback">Selecione o tipo da oferta.</div>
+                    </div>
+                    <div class="mb-3 col-5 d-none" id="campoPreco">
+                        <label for="preco" class="form-label">Preço</label>
+                        <input type="number" id="preco" class="form-control" placeholder="R$0,00" required>
+                        <div class="invalid-feedback">Selecione o tipo da oferta.</div>
+                    </div>
+                    <div class="mb-3 col-7" id="">
+                        <label for="foto" class="form-label">Foto</label>
+                        <input type="file" id="foto" class="form-control" placeholder="Foto do produto" accept="image/*"
+                            required>
+                        <div class="invalid-feedback">Insira foto do produto.</div>
                     </div>
                     <button type="submit" class="btn btn-outline bg-detalhe">Cadastrar</button>
                 </form>
