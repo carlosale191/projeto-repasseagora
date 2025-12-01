@@ -1,4 +1,4 @@
-
+let precoDisp = false;
 //cadastro de usuários
 function enviarCadastro(event) {
     event.preventDefault();
@@ -27,7 +27,6 @@ function enviarCadastro(event) {
             }
         }
 
-
         //faz um array de objetos
         const usuariosExistentes = JSON.parse(localStorage.getItem('usuarios')) || [];
         usuariosExistentes.push(novoUsuario);
@@ -37,8 +36,8 @@ function enviarCadastro(event) {
         console.log(recuperaObj)
         alert("Usuário criado com sucesso!")
         document.forms["criarConta"].reset();
-    } catch (e) {
-        alert('Ocorreu um erro inesperado: ', e.message);
+    } catch (error) {
+        alert('Ocorreu um erro inesperado: ', error.message);
     }
 }
 
@@ -55,8 +54,14 @@ function enviarProduto(event) {
             tempo: document.forms["cadastroProduto"]["tempo"].value.trim(),
             estado: document.forms["cadastroProduto"]["estado"].value.trim(),
             tipo: document.forms["cadastroProduto"]["tipo"].value.trim(),
-            data: new Date()
+            data: new Date(),
+            preco: null,
+            status: "ativo",
+            foto: document.forms["cadastroProduto"]["foto"].value
         };
+        if (precoDisp) {
+            novoProduto.preco = document.forms["cadastroProduto"]["preco"].value.trim();
+        }
 
         for (let campo in novoProduto) {
             if (novoProduto[campo] === "" || novoProduto[campo] === null) {
@@ -64,7 +69,6 @@ function enviarProduto(event) {
                 return;
             }
         }
-
 
         const produtosExistentes = JSON.parse(localStorage.getItem('produtos')) || [];
         produtosExistentes.push(novoProduto);
@@ -74,11 +78,12 @@ function enviarProduto(event) {
         console.log(recuperaObj)
         alert('Produto cadastrado com sucesso!');
         document.forms["cadastroProduto"].reset();
-    } catch (e) {
-        alert('Ocorreu um erro inesperado: ', e.message);
+    } catch (error) {
+        alert('Ocorreu um erro inesperado: ', error.message);
     }
 }
 
+//verificação p/ login
 function efetuarLogin(event) {
     event.preventDefault();
     const emailLogin = document.getElementById('emailLogin').value.trim();
@@ -95,9 +100,25 @@ function efetuarLogin(event) {
             document.forms['login'].reset();
             alert('E-mail ou senha inválidos.')
         }
-    } catch (e) {
-        alert('Ocorreu um erro inesperado: ', e.message);
+    } catch (error) {
+        console.log("erro ", error.message)
+        alert('Ocorreu um erro inesperado: ' + error.message);
     }
-
-
 }
+
+//
+const campoPreco = document.getElementById("campoPreco");
+const tipoOferta = document.getElementById('tipo');
+const preco = document.getElementById('preco');
+
+tipoOferta.addEventListener('change', function () {
+    if (tipoOferta.value === "Em dinheiro") {
+        campoPreco.classList.remove("d-none");
+        preco.in
+        precoDisp = true;
+    } else {
+        campoPreco.classList.add("d-none");
+        preco.removeAttribute("required");
+        precoDisp = false;
+    }
+})
